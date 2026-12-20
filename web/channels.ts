@@ -8,7 +8,9 @@
  *
  * - The banks are sixteen dot-matrix buttons under BANK, two a row, nothing else (user, 2026-12-17: "i would like to
  *   see just 16 dot matrixes as buttons", "no next and back", "BANK BOOM"): the module's own bank lit green, the others
- *   red; a press banks the console; a double-click names the bank. Before: a ring on a red two-row screen with BACK / NEXT (dot-step.ts; user, 2026-12-13: "Make the console
+ *   red; a press banks the console; a double-click names the bank. Since 2026-12-20 a bank that a bucket on screen shows
+ *   lights in that bucket's domain colour, the others red (user: "a group that is on screen should be colour coded for
+ *   what monitor bucket it is in", "Its bucket's domain colour"; setBanksOnScreen). Before: a ring on a red two-row screen with BACK / NEXT (dot-step.ts; user, 2026-12-13: "Make the console
  *   128 channels wide", 16 banks: 1-8 … 121-128). The screen shows the module's own bank and its name; a click on it
  *   gives the whole list, a pick banks the console. Before 2026-12-14 it was one latching key per bank (six).
  * - A key banks the console. The switcher (src/app/lower-unit-switcher.ts, 'xtm-console-bank') turns each rack that
@@ -23,7 +25,7 @@
 
 import { module } from '../../src/modules/wbs-module';
 import { CHANNELS } from '../../src/modules/console-size';
-import { dotName } from '../../src/views/xtm/lib/dot-name';
+import { dotName, inkOf } from '../../src/views/xtm/lib/dot-name';
 
 /** The number of channels in a bank: one rack of eight. Why: the banks, the racks and the switcher count in eights. */
 export const BANK = 8;
@@ -122,13 +124,51 @@ export function channelsHtml(bank: number, views: { label: string; title: string
 
 /** The columns of a bank's dot screen: "121-128" (or the bank's name, its first seven letters). */
 const DOT_COLUMNS = 7;
+
 /**
- * Gives the dot-matrix button of bank `b`: its channels, or its name when it has one; green when it is the module's own
- * bank (`bank`), red otherwise. A press banks the console (`data-bank-key`, bankClick).
+ * The banks on screen now, each with the domain of the bucket that shows it (src/core/domains.ts), the first bucket
+ * first. Set by the switcher (src/app/lower-unit-switcher.ts) each time the buckets on screen change.
+ *
+ * Why: user, 2026-12-20: "a group that is on screen should be colour coded for what monitor bucket it is in", "Its
+ * bucket's domain colour": several buckets showing different banks light their keys in several colours.
+ */
+let banksOnScreen = new Map<number, string>();
+
+/**
+ * Sets the banks on screen (bank → the domain of its bucket) and draws every bank key again in its colour.
+ * Why: user, 2026-12-20: "a group that is on screen should be colour coded for what monitor bucket it is in".
+ */
+export function setBanksOnScreen(shown: Map<number, string>): void {
+  const same = shown.size === banksOnScreen.size && [...shown].every(([bank, domain]) => banksOnScreen.get(bank) === domain);
+  if (same) return;
+  banksOnScreen = new Map(shown);
+  if (typeof document === 'undefined') return;
+  document.querySelectorAll<HTMLElement>('.mf-banks .mf-bank-dm').forEach((button) => {
+    if (button.querySelector('input')) return; // a name being typed: its key is drawn again when the typing ends
+    const banks = button.closest<HTMLElement>('.mf-banks')!;
+    button.outerHTML = bankDot(+button.dataset.bankKey!, +banks.dataset.mfBank!, +(banks.dataset.mfPer || 1));
+  });
+}
+
+/**
+ * Gives the domain of the bucket on screen that shows any of the `per` banks from bank `first`, or '' when none shows.
+ * Why: user, 2026-12-20: a bank on screen lights in "Its bucket's domain colour"; the others stay red.
+ */
+const domainOnScreen = (first: number, per: number): string => {
+  for (let bank = first; bank < first + per; bank++) { const domain = banksOnScreen.get(bank); if (domain) return domain; }
+  return '';
+};
+
+/**
+ * Gives the dot-matrix button of bank `b`: its channels, or its name when it has one; lit in the domain colour of the
+ * bucket on screen that shows it, red when no bucket on screen shows it (user, 2026-12-20: "a group that is on screen
+ * should be colour coded for what monitor bucket it is in", "Its bucket's domain colour"; before: green for the
+ * module's own bank). The module's own bank (`bank`) keeps its ring. A press banks the console (`data-bank-key`, bankClick).
  */
 function bankDot(shown: number, bank: number, per = 1): string {
-  const label = banksLabel(shown, per), name = bankName(shown), on = shown === bank;
-  return `<button type="button" class="mf-bank-dm${on ? ' on' : ''}" data-bank-key="${shown}" aria-pressed="${on}" title="CHANNELS ${label}${name ? ` ${name}` : ''}: the console buckets to these channels (double-click: name it)">${dotName(name || label, DOT_COLUMNS, '', on ? 'green' : 'red')}</button>`;
+  const label = banksLabel(shown, per), name = bankName(shown), on = shown === bank, domain = domainOnScreen(shown, per);
+  const ink = domain ? inkOf(`domain:${domain}`)[0] : '';
+  return `<button type="button" class="mf-bank-dm${on ? ' on' : ''}${domain ? ' mf-bank-shown' : ''}" data-bank-key="${shown}" aria-pressed="${on}"${domain ? ` data-bank-domain="${domain}" style="--bank-ink:${ink}"` : ''} title="CHANNELS ${label}${name ? ` ${name}` : ''}${domain ? `: on screen in a ${domain} bucket` : ': not on screen'} (press: the console buckets to these channels; double-click: name it)">${dotName(name || label, DOT_COLUMNS, '', domain ? `domain:${domain}` : 'red')}</button>`;
 }
 /** Gives BANK and the sixteen bank buttons (`per` banks each on a wide rack), two a row. */
 const bankDots = (bank: number, per = 1): string =>
