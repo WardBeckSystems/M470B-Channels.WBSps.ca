@@ -5,13 +5,13 @@
  */
 import { channelsHtml, channelsClick, bankLabel } from '../web/channels';
 
-/** Shows the module of bank 1-8 in `el`. `picked` gets the channels of each bank that the user picks: "9-16". */
-export function showChannels(el: HTMLElement, picked: (channels: string) => void): void {
-  el.innerHTML = channelsHtml(0);
-  el.addEventListener('click', (e) => channelsClick(e, 'faders'));
-  window.addEventListener('xtm-console-bank', (e) => {
-    const { bank } = (e as CustomEvent<{ bank: number }>).detail;
-    el.innerHTML = channelsHtml(bank);
+/** Shows the module of bank 1-8 in `element`. `picked` gets the channels of each bank that the user picks: "9-16". */
+export function showChannels(element: HTMLElement, picked: (channels: string) => void): void {
+  element.innerHTML = channelsHtml(0);
+  element.addEventListener('click', (clickEvent) => channelsClick(clickEvent, 'faders'));
+  window.addEventListener('xtm-console-bank', (bankEvent) => {
+    const { bank } = (bankEvent as CustomEvent<{ bank: number }>).detail;
+    element.innerHTML = channelsHtml(bank);
     picked(bankLabel(bank));
   });
 }
