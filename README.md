@@ -14,8 +14,8 @@ Channels.WBSps.ca holds the CHANNELS module (M470B) of the Ward-Beck XTM. The mo
 - The user asked for it (user, 2026-12-10: "maybe a new module that says - Channels and allows the user to bank over
   ... all on a module").
 - A wide bucket holds more banks in one row (`banksPerRow`; user, 2026-12-14: "fill it with the others"): their strips,
-  one blank plate (`GAP_HTML`), then one CHANNELS module for the row. Its screen shows the channels of the row (1-24),
-  and BACK / NEXT step by rows.
+  one blank plate (`GAP_HTML`), then one CHANNELS module for the row. Each of its keys then holds the channels of
+  one row (for example 1-16).
 
 ## Front
 
@@ -43,10 +43,9 @@ Hold the model number M470B for 0.6 s: the board opens.
 Open the XTM at [#faders](https://xtm.wbsps.ca/#faders).
 
 1. PUSH 9-16 to see those channels.
-2. PUSH NEXT or BACK for the next bank.
-3. PUSH the screen to see all banks.
-4. PUSH it twice, fast, to name the bank.
-5. WATCH the faders change to that bank.
+2. PUSH any other key for its channels.
+3. PUSH a key twice to name its bank.
+4. WATCH the faders change to that bank.
 <!-- /made:use -->
 
 The console has 128 channels, and a bucket shows eight of them. The M470B picks which eight. The routing, the equalizers
@@ -56,10 +55,12 @@ and the faders move together, so a channel always stays below its own routing.
 
 | Control | What it does |
 |---|---|
-| BANK screen | The channels of the bank, and its name on the second row. Push it for the list of all banks. Double-click it to write a name (12 letters); an empty name takes it off. |
-| BACK · NEXT | The bank before, the bank after |
-| Bank keys | One latching key for each bank: **1-8 · 9-16** and on to **121-128**. The key of the bank on the screen is lit. A key turns each bucket that shows FADER ROUTE, FADERS or the CONSOLE EQ to that bank. Thus the routing stays above its faders. |
-| ROUTE · EQ · FADER | The view keys, only on the FADER ROUTE and CONSOLE EQ buckets, below the bank keys. The key of the bucket is lit. A key turns the bucket to that view, at the same bank. |
+| Bank keys (BANK) | Sixteen dot-matrix keys, two in each row: **1-8 · 9-16** and on to **121-128**. A push turns each bucket that shows FADER ROUTE, FADERS or the CONSOLE EQ (equalizer) to that bank. Thus the routing stays above its faders. |
+| Key colour | A bank that a bucket on the screen shows has the domain colour of that bucket. Each other bank is red. The bank of this module has a ring. |
+| Double-click a key | Write the name of the bank (maximum 12 characters; the key shows the first 7). Enter keeps it. Escape cancels it. An empty name removes it. |
+| ROUTE · EQ · FADER | The view keys, only on the FADER ROUTE and CONSOLE EQ buckets, below the bank keys. The key of the bucket is lit. A push turns the bucket to that view, at the same bank. |
+
+The browser keeps the names (`localStorage` key `xtm.banks.names`).
 
 The footer switcher (`src/app/lower-unit-switcher.ts` in the XTM) does the banking. While FADER ROUTE and FADERS are
 stacked, the footer bar shows the same banks as keys.
@@ -87,15 +88,18 @@ It runs in the page of the XTM: no engine in the Audio Tap, so no MXL flow of it
 | `const banksLabel` | [web/channels.ts](web/channels.ts) | Gives the label of `per` banks from bank `b`: "1-24" (one bank: bankLabel). |
 | `const banksPerRow` | [web/channels.ts](web/channels.ts) | Gives the banks that one row of a bucket `across` modules wide holds: its strips, one blank, then the CHANNELS module. |
 | `const GAP_HTML` | [web/channels.ts](web/channels.ts) | The blank between a row's strips and its CHANNELS module: a plate the size of one module (not a bucket-ratio blank). |
-| `const bankOf` | [web/channels.ts](web/channels.ts) | Gives the bank of channel `n` (0: 1-8). |
-| `channelsHtml(bank, views, per)` | [web/channels.ts](web/channels.ts) | Gives the HTML of the CHANNELS module of bank `bank`, with the key of that bank lit. |
-| `const consoleViews` | [web/channels.ts](web/channels.ts) | Gives the view keys of the console below the banks: ROUTE · EQ · FADER, with the key of the bucket `on` lit. |
-| `channelsClick(e, from)` | [web/channels.ts](web/channels.ts) | Handles a click on a CHANNELS module in the bucket that shows `from`. |
-| `viewKeyClick(e, from, bank)` | [web/channels.ts](web/channels.ts) | Handles a click on a CHANNELS view key: the bucket of the key turns to that view, at the same bank. |
-| `bankTo(b)` | [web/channels.ts](web/channels.ts) | Banks the console: each bucket that shows FADER ROUTE or FADERS turns to bank `b`. |
-| `bankClick(e)` | [web/channels.ts](web/channels.ts) | Handles a click on a CHANNELS bank key: it banks the console. |
+| `const bankOf` | [web/channels.ts](web/channels.ts) | Gives the bank of channel `channelNumber` (0: 1-8). |
+| `channelsHtml(bank, views, per)` | [web/channels.ts](web/channels.ts) | Gives the HTML (HyperText Markup Language) of the CHANNELS module of bank `bank`, with the key of that bank lit. |
+| `setBanksOnScreen(shown)` | [web/channels.ts](web/channels.ts) | Sets the banks on screen (bank → the domain of its bucket) and draws every bank key again in its colour. |
+| `const consoleViews` | [web/channels.ts](web/channels.ts) | Gives the view keys of the console below the banks: `ROUTE · EQ · FADER`, with the key of the bucket `on` lit. |
+| `channelsClick(clickEvent, from)` | [web/channels.ts](web/channels.ts) | Handles a click on a CHANNELS module in the bucket that shows `from`. |
+| `viewKeyClick(clickEvent, from, bank)` | [web/channels.ts](web/channels.ts) | Handles a click on a CHANNELS view key: the bucket of the key turns to that view, at the same bank. |
+| `bankTo(bank)` | [web/channels.ts](web/channels.ts) | Banks the console: each bucket that shows FADER ROUTE or FADERS turns to bank `b`. |
+| `bankClick(clickEvent)` | [web/channels.ts](web/channels.ts) | Handles a click on a CHANNELS bank key: it banks the console. |
 
-`data-*` handles (the code looks for them): `data-bank-key`, `data-dm`, `data-mf-bank`, `data-mf-per`, `data-rack-to`.
+`data-*` handles (the code looks for them): `data-bank-key`, `data-mf-bank`, `data-mf-per`, `data-rack-to`.
+
+`data-*` marks (the face writes them; the XTM's shell or CSS reads them): `data-bank-domain`, `data-title`.
 <!-- /made:hooks -->
 
 ## Build with it
@@ -110,13 +114,13 @@ The example [docs/example.ts](docs/example.ts):
  */
 import { channelsHtml, channelsClick, bankLabel } from '../web/channels';
 
-/** Shows the module of bank 1-8 in `el`. `picked` gets the channels of each bank that the user picks: "9-16". */
-export function showChannels(el: HTMLElement, picked: (channels: string) => void): void {
-  el.innerHTML = channelsHtml(0);
-  el.addEventListener('click', (e) => channelsClick(e, 'faders'));
-  window.addEventListener('xtm-console-bank', (e) => {
-    const { bank } = (e as CustomEvent<{ bank: number }>).detail;
-    el.innerHTML = channelsHtml(bank);
+/** Shows the module of bank 1-8 in `element`. `picked` gets the channels of each bank that the user picks: "9-16". */
+export function showChannels(element: HTMLElement, picked: (channels: string) => void): void {
+  element.innerHTML = channelsHtml(0);
+  element.addEventListener('click', (clickEvent) => channelsClick(clickEvent, 'faders'));
+  window.addEventListener('xtm-console-bank', (bankEvent) => {
+    const { bank } = (bankEvent as CustomEvent<{ bank: number }>).detail;
+    element.innerHTML = channelsHtml(bank);
     picked(bankLabel(bank));
   });
 }
@@ -137,7 +141,7 @@ npm install && npx vite
 - **As a face**: the XTM mounts this repo as `Channels.WBSps.ca/`. The face imports the parts that it shares (the module shell, the dot screens) from the `src/` of the XTM, so it runs inside the XTM or a page with that folder. The XTM uses it so (`src/app/lower-unit-switcher.ts`):
 
   ```ts
-  import { BANK, BANKS, bankLabel, bankKeyLabel, bankTo } from '../../Channels.WBSps.ca/web/channels';
+  import { BANK, BANKS, bankLabel, bankKeyLabel, bankTo, setBanksOnScreen } from '../../Channels.WBSps.ca/web/channels';
   ```
 - **Licence**: Apache 2.0 ([LICENSE](LICENSE), [NOTICE](NOTICE)). Keep the notices. Ward-Beck Systems is a trademark; the licence does not cover the name.
 <!-- /made:reuse -->
@@ -154,6 +158,16 @@ The tests and the procedure by hand: [TEST.md](TEST.md). From the XTM's folder:
 node tools/module-test.mjs Channels.WBSps.ca
 ```
 <!-- /made:test -->
+
+## API (application programming interface) and MIDI 2.0
+
+This module has no Audio Tap route and no API path. It has no MIDI (Musical Instrument Digital Interface) 2.0
+parameters: see [midi/README.md](midi/README.md) and [midi/profile.json](midi/profile.json).
+
+## Install and deploy
+
+The module is part of the XTM. In the XTM, run `npm install` and then `npm run build`. Put the `dist/` folder on your
+web server. The Audio Tap download named `-site` also holds the XTM: `bash install.sh --site` installs the two.
 
 ## Events
 
