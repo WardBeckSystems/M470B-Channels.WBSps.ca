@@ -150,6 +150,21 @@ export function setBanksOnScreen(shown: Map<number, string>): void {
   });
 }
 
+/** The banks that no show on the air uses and nothing is routed to. */
+let banksAvailable = new Set<number>();
+
+/** Sets the AVAILABLE banks and draws every bank key again. Why: the key of an unused bank says it is free. */
+export function setBanksAvailable(banks: Set<number>): void {
+  if (banks.size === banksAvailable.size && [...banks].every((bank) => banksAvailable.has(bank))) return;
+  banksAvailable = new Set(banks);
+  if (typeof document === 'undefined') return;
+  document.querySelectorAll<HTMLElement>('.mf-banks .mf-bank-dm').forEach((button) => {
+    if (button.querySelector('input')) return;
+    const banksModule = button.closest<HTMLElement>('.mf-banks')!;
+    button.outerHTML = bankDot(+button.dataset.bankKey!, +banksModule.dataset.mfBank!, +(banksModule.dataset.mfPer || 1));
+  });
+}
+
 /**
  * Gives the domain of the bucket on screen that shows any of the `per` banks from bank `first`, or '' when none shows.
  * Why: user, 2026-12-20: a bank on screen lights in "Its bucket's domain colour"; the others stay red.
@@ -168,7 +183,8 @@ const domainOnScreen = (first: number, per: number): string => {
 function bankDot(shown: number, bank: number, per = 1): string {
   const label = banksLabel(shown, per), name = bankName(shown), on = shown === bank, domain = domainOnScreen(shown, per);
   const ink = domain ? inkOf(`domain:${domain}`)[0] : '';
-  return `<button type="button" class="mf-bank-dm${on ? ' on' : ''}${domain ? ' mf-bank-shown' : ''}" data-bank-key="${shown}" aria-pressed="${on}"${domain ? ` data-bank-domain="${domain}" style="--bank-ink:${ink}"` : ''} title="CHANNELS ${label}${name ? ` ${name}` : ''}${domain ? `: on screen in a ${domain} bucket` : ': not on screen'} (press: the console buckets to these channels; double-click: name it)">${dotName(name || label, DOT_COLUMNS, '', domain ? `domain:${domain}` : 'red')}</button>`;
+  const free = Array.from({ length: per }, (_, step) => shown + step).every((each) => banksAvailable.has(each));
+  return `<button type="button" class="mf-bank-dm${free ? ' mf-bank-available' : ''}${on ? ' on' : ''}${domain ? ' mf-bank-shown' : ''}" data-bank-key="${shown}" aria-pressed="${on}"${domain ? ` data-bank-domain="${domain}" style="--bank-ink:${ink}"` : ''} title="CHANNELS ${label}${name ? ` ${name}` : ''}${free ? ': AVAILABLE, no show uses them and nothing is routed to them' : ''}${domain ? `: on screen in a ${domain} bucket` : ': not on screen'} (press: the console buckets to these channels; double-click: name it)">${dotName(name || label, DOT_COLUMNS, '', domain ? `domain:${domain}` : 'red')}</button>`;
 }
 /** Gives BANK and the sixteen bank buttons (`per` banks each on a wide rack), two a row. */
 const bankDots = (bank: number, per = 1): string =>

@@ -12,3 +12,5 @@
 .mf-bank-dm.mf-bank-shown { box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.8), 0 0 0 1px var(--bank-ink); }
 .mf-bank-dm.mf-bank-shown.on { box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.8), 0 0 0 2px var(--bank-ink); }
 .mf-bank-dm .mf-bank-edit { width: 100%; min-width: 0; font: 700 0.7rem/1 monospace; text-transform: uppercase; background: #060606; color: #ff3b2f; border: 0; padding: 0 2px; }
+/* a bank no show on the air uses, nothing routed to it: AVAILABLE */
+.mf-banks .mf-bank-dm.mf-bank-available { opacity: 0.45; border-style: dashed; }
