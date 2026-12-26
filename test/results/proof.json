@@ -1,0 +1,107 @@
+{
+ "format": 1,
+ "units": {
+  "api": {
+   "format": 1,
+   "unit": "api",
+   "status": "skipped",
+   "why": "--no-api",
+   "date": "2026-12-26T13:33:17Z",
+   "fingerprint": "39f7e6020bda5d766d28d4c527a8835a010ae3d7ab86611ce8091fa2ed8dbdc6",
+   "shellCommit": "ec40e7198b19f5bf802d6b33c4d6a165d9fa4ced",
+   "moduleCommit": "b7e30b6c4b75c44f6c24ae9d7302e650cc88b687",
+   "tools": {
+    "node": "24.11",
+    "chrome": "159",
+    "vite": "8.3.8"
+   },
+   "dependencies": "a732d4585943"
+  },
+  "checks": {
+   "format": 1,
+   "unit": "checks",
+   "status": "skipped",
+   "why": "none listed",
+   "date": "2026-12-26T13:33:17Z",
+   "fingerprint": "39f7e6020bda5d766d28d4c527a8835a010ae3d7ab86611ce8091fa2ed8dbdc6",
+   "shellCommit": "ec40e7198b19f5bf802d6b33c4d6a165d9fa4ced",
+   "moduleCommit": "b7e30b6c4b75c44f6c24ae9d7302e650cc88b687",
+   "tools": {
+    "node": "24.11",
+    "chrome": "159",
+    "vite": "8.3.8"
+   },
+   "dependencies": "a732d4585943"
+  },
+  "golden": {
+   "format": 1,
+   "unit": "golden",
+   "status": "pass",
+   "why": "1 view(s) as stored",
+   "date": "2026-12-26T13:33:17Z",
+   "fingerprint": "39f7e6020bda5d766d28d4c527a8835a010ae3d7ab86611ce8091fa2ed8dbdc6",
+   "shellCommit": "ec40e7198b19f5bf802d6b33c4d6a165d9fa4ced",
+   "moduleCommit": "b7e30b6c4b75c44f6c24ae9d7302e650cc88b687",
+   "tools": {
+    "node": "24.11",
+    "chrome": "159",
+    "vite": "8.3.8"
+   },
+   "dependencies": "a732d4585943"
+  },
+  "links": {
+   "format": 1,
+   "unit": "links",
+   "status": "pass",
+   "why": "3 pages, 19 links, external skipped",
+   "date": "2026-12-26T13:33:17Z",
+   "fingerprint": "39f7e6020bda5d766d28d4c527a8835a010ae3d7ab86611ce8091fa2ed8dbdc6",
+   "shellCommit": "ec40e7198b19f5bf802d6b33c4d6a165d9fa4ced",
+   "moduleCommit": "b7e30b6c4b75c44f6c24ae9d7302e650cc88b687",
+   "tools": {
+    "node": "24.11",
+    "chrome": "159",
+    "vite": "8.3.8"
+   },
+   "dependencies": "a732d4585943"
+  },
+  "rust": {
+   "format": 1,
+   "unit": "rust",
+   "status": "skipped",
+   "why": "--no-rust",
+   "date": "2026-12-26T13:33:17Z",
+   "fingerprint": "39f7e6020bda5d766d28d4c527a8835a010ae3d7ab86611ce8091fa2ed8dbdc6",
+   "shellCommit": "ec40e7198b19f5bf802d6b33c4d6a165d9fa4ced",
+   "moduleCommit": "b7e30b6c4b75c44f6c24ae9d7302e650cc88b687",
+   "tools": {
+    "node": "24.11",
+    "chrome": "159",
+    "vite": "8.3.8"
+   },
+   "dependencies": "a732d4585943"
+  }
+ },
+ "sets": {
+  "a732d4585943": [
+   "Channels.WBSps.ca/.github/workflows/links.yml",
+   "Channels.WBSps.ca/LICENSE",
+   "Channels.WBSps.ca/NOTICE",
+   "Channels.WBSps.ca/README.md",
+   "Channels.WBSps.ca/TEST.md",
+   "Channels.WBSps.ca/docs/bucket.png",
+   "Channels.WBSps.ca/docs/example.ts",
+   "Channels.WBSps.ca/docs/front.png",
+   "Channels.WBSps.ca/docs/pcb.png",
+   "Channels.WBSps.ca/midi/README.md",
+   "Channels.WBSps.ca/midi/profile.json",
+   "Channels.WBSps.ca/module-interface.json",
+   "Channels.WBSps.ca/module.json",
+   "Channels.WBSps.ca/test/golden/faders.json",
+   "Channels.WBSps.ca/test/module-test.json",
+   "Channels.WBSps.ca/test/run.mjs",
+   "Channels.WBSps.ca/web/channels.css",
+   "Channels.WBSps.ca/web/channels.ts"
+  ]
+ }
+}
