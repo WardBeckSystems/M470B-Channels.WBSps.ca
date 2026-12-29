@@ -84,24 +84,24 @@
  },
  "sets": {
   "a732d4585943": [
-   "Channels.WBSps.ca/.github/workflows/links.yml",
-   "Channels.WBSps.ca/LICENSE",
-   "Channels.WBSps.ca/NOTICE",
-   "Channels.WBSps.ca/README.md",
-   "Channels.WBSps.ca/TEST.md",
-   "Channels.WBSps.ca/docs/bucket.png",
-   "Channels.WBSps.ca/docs/example.ts",
-   "Channels.WBSps.ca/docs/front.png",
-   "Channels.WBSps.ca/docs/pcb.png",
-   "Channels.WBSps.ca/midi/README.md",
-   "Channels.WBSps.ca/midi/profile.json",
-   "Channels.WBSps.ca/module-interface.json",
-   "Channels.WBSps.ca/module.json",
-   "Channels.WBSps.ca/test/golden/faders.json",
-   "Channels.WBSps.ca/test/module-test.json",
-   "Channels.WBSps.ca/test/run.mjs",
-   "Channels.WBSps.ca/web/channels.css",
-   "Channels.WBSps.ca/web/channels.ts"
+   "SUB MODULE - Channels.WBSps.ca/.github/workflows/links.yml",
+   "SUB MODULE - Channels.WBSps.ca/LICENSE",
+   "SUB MODULE - Channels.WBSps.ca/NOTICE",
+   "SUB MODULE - Channels.WBSps.ca/README.md",
+   "SUB MODULE - Channels.WBSps.ca/TEST.md",
+   "SUB MODULE - Channels.WBSps.ca/docs/bucket.png",
+   "SUB MODULE - Channels.WBSps.ca/docs/example.ts",
+   "SUB MODULE - Channels.WBSps.ca/docs/front.png",
+   "SUB MODULE - Channels.WBSps.ca/docs/pcb.png",
+   "SUB MODULE - Channels.WBSps.ca/midi/README.md",
+   "SUB MODULE - Channels.WBSps.ca/midi/profile.json",
+   "SUB MODULE - Channels.WBSps.ca/module-interface.json",
+   "SUB MODULE - Channels.WBSps.ca/module.json",
+   "SUB MODULE - Channels.WBSps.ca/test/golden/faders.json",
+   "SUB MODULE - Channels.WBSps.ca/test/module-test.json",
+   "SUB MODULE - Channels.WBSps.ca/test/run.mjs",
+   "SUB MODULE - Channels.WBSps.ca/web/channels.css",
+   "SUB MODULE - Channels.WBSps.ca/web/channels.ts"
   ]
  }
 }

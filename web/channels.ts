@@ -19,7 +19,7 @@
  *   rack, the module stands after the eight equalizers (user, 2026-12-12: "when in console mode, I would like to see
  *   `the channel and eq selectors with the EQ as well"`).
  *
- * This file draws each CHANNELS module, and each one banks the same console. Used by: Faders.WBSps.ca/web/index.ts
+ * This file draws each CHANNELS module, and each one banks the same console. Used by: SUB MODULE - Faders.WBSps.ca/web/index.ts
  * and console-inserts.ts (through src/modules/channels-bank.ts), src/app/lower-unit-switcher.ts.
  */
 
