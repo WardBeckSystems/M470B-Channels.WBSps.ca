@@ -26,6 +26,7 @@
 import { module } from '../../src/modules/wbs-module';
 import { CHANNELS } from '../../src/modules/console-size';
 import { dotName, inkOf } from '../../src/views/xtm/lib/dot-name';
+import { escapeMarkup } from '../../src/core/escape-markup';
 
 /** The number of channels in a bank: one rack of eight. Why: the banks, the racks and the switcher count in eights. */
 export const BANK = 8;
@@ -184,7 +185,7 @@ function bankDot(shown: number, bank: number, per = 1): string {
   const label = banksLabel(shown, per), name = bankName(shown), on = shown === bank, domain = domainOnScreen(shown, per);
   const ink = domain ? inkOf(`domain:${domain}`)[0] : '';
   const free = Array.from({ length: per }, (_, step) => shown + step).every((each) => banksAvailable.has(each));
-  return `<button type="button" class="mf-bank-dm${free ? ' mf-bank-available' : ''}${on ? ' on' : ''}${domain ? ' mf-bank-shown' : ''}" data-bank-key="${shown}" aria-pressed="${on}"${domain ? ` data-bank-domain="${domain}" style="--bank-ink:${ink}"` : ''} title="CHANNELS ${label}${name ? ` ${name}` : ''}${free ? ': AVAILABLE, no show uses them and nothing is routed to them' : ''}${domain ? `: on screen in a ${domain} bucket` : ': not on screen'} (press: the console buckets to these channels; double-click: name it)">${dotName(name || label, DOT_COLUMNS, '', domain ? `domain:${domain}` : 'red')}</button>`;
+  return `<button type="button" class="mf-bank-dm${free ? ' mf-bank-available' : ''}${on ? ' on' : ''}${domain ? ' mf-bank-shown' : ''}" data-bank-key="${shown}" aria-pressed="${on}"${domain ? ` data-bank-domain="${domain}" style="--bank-ink:${ink}"` : ''} title="CHANNELS ${label}${name ? ` ${escapeMarkup(name)}` : ''}${free ? ': AVAILABLE, no show uses them and nothing is routed to them' : ''}${domain ? `: on screen in a ${domain} bucket` : ': not on screen'} (press: the console buckets to these channels; double-click: name it)">${dotName(name || label, DOT_COLUMNS, '', domain ? `domain:${domain}` : 'red')}</button>`;
 }
 /** Gives BANK and the sixteen bank buttons (`per` banks each on a wide rack), two a row. */
 const bankDots = (bank: number, per = 1): string =>
