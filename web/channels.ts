@@ -144,6 +144,8 @@ export function setBanksOnScreen(shown: Map<number, string>): void {
   if (same) return;
   banksOnScreen = new Map(shown);
   if (typeof document === 'undefined') return;
+  // other faces that number channels (the M524A glass) colour the same banks, without importing this module
+  window.dispatchEvent(new CustomEvent('xtm-banks-on-screen', { detail: new Map([...shown].map(([bank, domain]) => [bank, { domain, ink: inkOf(`domain:${domain}`)[0] }])) }));
   document.querySelectorAll<HTMLElement>('.mf-banks .mf-bank-dm').forEach((button) => {
     if (button.querySelector('input')) return; // a name being typed: its key is drawn again when the typing ends
     const banks = button.closest<HTMLElement>('.mf-banks')!;
