@@ -102,10 +102,7 @@ Hold the model number M470B for 0.6 s: the board opens.
 <!-- made:use -->
 Open the XTM at [#faders](https://xtm.wbsps.ca/#faders).
 
-1. PUSH 9-16 to see those channels.
-2. PUSH any other key for its channels.
-3. PUSH a key twice to name its bank.
-4. WATCH the faders change to that bank.
+The steps of each job are in the [Manual](#manual).
 <!-- /made:use -->
 
 The console has 128 channels, and a bucket shows eight of them. The M470B picks which eight. The routing, the equalizers
