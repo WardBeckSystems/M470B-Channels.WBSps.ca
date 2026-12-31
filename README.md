@@ -17,6 +17,66 @@ Channels.WBSps.ca holds the CHANNELS module (M470B) of the Ward-Beck XTM. The mo
   one blank plate (`GAP_HTML`), then one CHANNELS module for the row. Each of its keys then holds the channels of
   one row (for example 1-16).
 
+## Manual
+
+<!-- made:manual -->
+The same manual is in the console: put the pointer on the module and press **?**.
+
+### M470B Channels Module
+
+#### What it is for
+
+The M470B selects which eight of the 128 channels the console buckets show. Use it to go to another group of channels, and to give each group a name.
+
+#### How it works
+
+A group of eight channels is a bank. One push moves the routing, the equalizers and the faders to the same bank, so a channel always stays in its own column. The key of a bank on the screen has the colour of its bucket. The other keys are red. A ring shows the bank of this bucket. The module changes only what you see: the sound of all 128 channels continues.
+
+#### On the face
+
+| No. | Control | What it does |
+|---|---|---|
+| 1 | **1-8 to 121-128** | Move the console buckets to that bank. In a wide bucket one key holds more than one bank. A double-click lets you write a name of 12 characters at most; the key shows the first 7. |
+| 2 | **ROUTE** | Turns this bucket to the routing face of the same bank. |
+| 3 | **EQ** | Turns this bucket to the equalizers of the same bank. |
+| 4 | **FADER** | Turns this bucket to the faders of the same bank. The key of the view that you see is lit. |
+
+#### How to go to channels 9 to 16
+
+1. Push the key 9-16.
+2. Look at the numbers of the strips.
+
+**Result:** The strips show channels 9 to 16, and the key has the colour of the bucket.
+
+#### How to give a bank a name
+
+1. Double-click the key of the bank.
+2. Write a name, such as BAND.
+3. Push Enter to keep it, or Escape to cancel.
+
+**Result:** The key shows the name in place of the numbers.
+
+#### How to remove the name of a bank
+
+1. Double-click the key with the name.
+2. Delete all the letters.
+3. Push Enter.
+
+**Result:** The key shows its channel numbers again.
+
+#### If something is wrong
+
+| What you see or hear | Why | What to do |
+|---|---|---|
+| A fader that you need is not on the screen. | The bucket shows another bank. | Push the bank key that has the number of the channel. |
+| ROUTE or FADER does not turn the bucket. | The routing and the faders are already on the screen together. | Look at the other bucket: it shows that view. |
+| The names of the banks are not there on another computer. | Each browser keeps its own names. | Write the names again on that computer. |
+
+#### Good to know
+
+- A key that shows AVAILABLE is a bank that no show uses and that has no source.
+<!-- /made:manual -->
+
 ## Front
 
 <!-- made:front -->

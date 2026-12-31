@@ -1,0 +1,88 @@
+{
+  "modules": [
+    {
+      "model": "M470B",
+      "name": "Channels Module",
+      "purpose": "The M470B selects which eight of the 128 channels the console buckets show. Use it to go to another group of channels, and to give each group a name.",
+      "works": "A group of eight channels is a bank. One push moves the routing, the equalizers and the faders to the same bank, so a channel always stays in its own column. The key of a bank on the screen has the colour of its bucket. The other keys are red. A ring shows the bank of this bucket. The module changes only what you see: the sound of all 128 channels continues.",
+      "controls": [
+        {
+          "name": "1-8 to 121-128",
+          "does": "Move the console buckets to that bank. In a wide bucket one key holds more than one bank. A double-click lets you write a name of 12 characters at most; the key shows the first 7.",
+          "match": [
+            ".mf-bank-dm"
+          ]
+        },
+        {
+          "name": "ROUTE",
+          "does": "Turns this bucket to the routing face of the same bank.",
+          "match": [
+            "[data-rack-to=\"fadersroute\"]"
+          ]
+        },
+        {
+          "name": "EQ",
+          "does": "Turns this bucket to the equalizers of the same bank.",
+          "match": [
+            "[data-rack-to=\"consoleeq\"]"
+          ]
+        },
+        {
+          "name": "FADER",
+          "does": "Turns this bucket to the faders of the same bank. The key of the view that you see is lit.",
+          "match": [
+            "[data-rack-to=\"faders\"]"
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "title": "go to channels 9 to 16",
+          "steps": [
+            "Push the key 9-16.",
+            "Look at the numbers of the strips."
+          ],
+          "result": "The strips show channels 9 to 16, and the key has the colour of the bucket."
+        },
+        {
+          "title": "give a bank a name",
+          "steps": [
+            "Double-click the key of the bank.",
+            "Write a name, such as BAND.",
+            "Push Enter to keep it, or Escape to cancel."
+          ],
+          "result": "The key shows the name in place of the numbers."
+        },
+        {
+          "title": "remove the name of a bank",
+          "steps": [
+            "Double-click the key with the name.",
+            "Delete all the letters.",
+            "Push Enter."
+          ],
+          "result": "The key shows its channel numbers again."
+        }
+      ],
+      "faults": [
+        {
+          "sign": "A fader that you need is not on the screen.",
+          "cause": "The bucket shows another bank.",
+          "remedy": "Push the bank key that has the number of the channel."
+        },
+        {
+          "sign": "ROUTE or FADER does not turn the bucket.",
+          "cause": "The routing and the faders are already on the screen together.",
+          "remedy": "Look at the other bucket: it shows that view."
+        },
+        {
+          "sign": "The names of the banks are not there on another computer.",
+          "cause": "Each browser keeps its own names.",
+          "remedy": "Write the names again on that computer."
+        }
+      ],
+      "notes": [
+        "A key that shows AVAILABLE is a bank that no show uses and that has no source."
+      ]
+    }
+  ]
+}
