@@ -27,6 +27,7 @@ import { module } from '../../src/modules/wbs-module';
 import { CHANNELS } from '../../src/modules/console-size';
 import { dotName, inkOf } from '../../src/views/xtm/lib/dot-name';
 import { escapeMarkup } from '../../src/core/escape-markup';
+import { pinnedChannels } from '../../src/core/pinned-strips';
 
 /** The number of channels in a bank: one rack of eight. Why: the banks, the racks and the switcher count in eights. */
 export const BANK = 8;
@@ -119,7 +120,11 @@ export function channelsHtml(bank: number, views: { label: string; title: string
     groups: [...(views.length ? [{
       columns: 1,
       keys: views.map((view) => ({ label: view.label, title: view.title, on: view.on, attributes: { 'data-rack-to': view.to } })),
-    }] : [])],
+    }] : []), {
+      // PIN (XTM #441): lit while any strip is pinned in this window; it opens the list of the Faders module (pin-menu.ts)
+      columns: 2,
+      keys: [{ label: 'PIN', title: 'PIN: keep one to four strips beside the console while the banks change', on: pinnedChannels().length > 0, attributes: { 'data-pin-menu': '', 'aria-haspopup': 'listbox' } }],
+    }],
   });
 }
 
@@ -214,7 +219,7 @@ export const consoleViews = (on: ConsoleView) => ([
  * Why: the FADER ROUTE and CONSOLE equaliser racks use the same click handler.
  */
 export function channelsClick(clickEvent: Event, from: string): boolean {
-  if (bankClick(clickEvent)) return true;
+  if (bankClick(clickEvent) || pinClick(clickEvent)) return true;
   const bankAttribute = (clickEvent.target as HTMLElement).closest<HTMLElement>('.mf-banks')?.dataset.mfBank;
   return bankAttribute !== undefined && viewKeyClick(clickEvent, from, +bankAttribute);
 }
@@ -239,6 +244,22 @@ export function viewKeyClick(clickEvent: Event, from: string, bank: number): boo
  *
  * Why: the bank keys of the module and of the footer bar use it. The switcher gets 'xtm-console-bank'.
  */
+/**
+ * Handles a click on the PIN key of a CHANNELS module: it sends `xtm-pin-menu` with the key, the module's first bank and
+ * the banks it shows. Gives true when the click was on that key.
+ *
+ * Why: the list has the names of the channels, which the Faders module knows (its pin-menu.ts opens it); this module
+ * knows only the banks (XTM (Ward-Beck XTM console) #441).
+ */
+export function pinClick(clickEvent: Event): boolean {
+  const key = (clickEvent.target as HTMLElement).closest<HTMLElement>('.mf-banks [data-pin-menu]');
+  if (!key) return false;
+  clickEvent.stopPropagation();
+  const banks = key.closest<HTMLElement>('.mf-banks')!;
+  window.dispatchEvent(new CustomEvent('xtm-pin-menu', { detail: { anchor: key, bank: +(banks.dataset.mfBank ?? 0), per: +(banks.dataset.mfPer || 1) } }));
+  return true;
+}
+
 export function bankTo(bank: number): void {
   window.dispatchEvent(new CustomEvent('xtm-console-bank', { detail: { bank: Math.max(0, Math.min(BANKS - 1, bank)) } }));
 }

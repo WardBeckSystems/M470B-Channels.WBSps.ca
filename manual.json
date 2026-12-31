@@ -33,6 +33,13 @@
           "match": [
             "[data-rack-to=\"faders\"]"
           ]
+        },
+        {
+          "name": "PIN",
+          "does": "Opens a list of the pinned strips and of the channels of this bank. A touch pins a channel or lets it go. It is lit while a strip is pinned. With four pinned, the other lines read FULL.",
+          "match": [
+            "[data-pin-menu]"
+          ]
         }
       ],
       "tasks": [
@@ -81,7 +88,8 @@
         }
       ],
       "notes": [
-        "A key that shows AVAILABLE is a bank that no show uses and that has no source."
+        "A key that shows AVAILABLE is a bank that no show uses and that has no source.",
+        "The pinned strips stand in the PINS bucket at the right end of the console bucket, and stay while the banks change."
       ]
     }
   ]
