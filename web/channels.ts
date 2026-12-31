@@ -105,12 +105,13 @@ export const bankOf = (channelNumber: number): number => Math.floor((channelNumb
 /**
  * Gives the HTML (HyperText Markup Language) of the CHANNELS module of bank `bank`, with the key of that bank lit.
  *
+ * `sends`: the module stands in the auxiliary sends bucket, so its SENDS key is lit.
  * `views`: the view keys of the rack below the banks. On the FADER ROUTE rack, ROUTE is lit (user, 2026-12-10: "the
  * `top row … then be buttons for routing, for eq"`).
  *
  * Why: the FADERS, FADER ROUTE and CONSOLE equaliser racks each draw this module beside their bank.
  */
-export function channelsHtml(bank: number, views: { label: string; title: string; on: boolean; to: string }[] = [], per = 1): string {
+export function channelsHtml(bank: number, views: { label: string; title: string; on: boolean; to: string }[] = [], per = 1, sends = false): string {
   return module({
     model: 'M470B',
     does: 'CHANNELS',
@@ -123,7 +124,11 @@ export function channelsHtml(bank: number, views: { label: string; title: string
     }] : []), {
       // PIN (XTM #441): lit while any strip is pinned in this window; it opens the list of the Faders module (pin-menu.ts)
       columns: 2,
-      keys: [{ label: 'PIN', title: 'PIN: keep one to four strips beside the console while the banks change', on: pinnedChannels().length > 0, attributes: { 'data-pin-menu': '', 'aria-haspopup': 'listbox' } }],
+      keys: [
+        { label: 'PIN', title: 'PIN: keep one to four strips beside the console while the banks change', on: pinnedChannels().length > 0, attributes: { 'data-pin-menu': '', 'aria-haspopup': 'listbox' } },
+        // SENDS (XTM #431): lit on the auxiliary sends bucket, where a push gives the bucket back what it showed
+        { label: 'SENDS', title: sends ? 'SENDS: back to what this bucket showed before the send faders' : 'SENDS: the sends to one auxiliary bus on faders (AUX SENDS); the channel faders stay', on: sends, attributes: { 'data-auxiliary-sends': '' } },
+      ],
     }],
   });
 }
@@ -199,7 +204,7 @@ const bankDots = (bank: number, per = 1): string =>
   `<div class="wbs-mod-grp mf-bank-grp" data-title="BANK" role="group" aria-label="BANK"><div class="mf-bank-dots">${Array.from({ length: Math.ceil(BANKS / per) }, (_, dotIndex) => bankDot(dotIndex * per, bank, per)).join('')}</div></div>`;
 
 /** One rack of the console: the routing, the equalizers or the faders. Why: the view keys turn a rack to one of these. */
-export type ConsoleView = 'fadersroute' | 'consoleeq' | 'faders';
+export type ConsoleView = 'fadersroute' | 'consoleeq' | 'faders' | 'auxiliarysends';
 
 /**
  * Gives the view keys of the console below the banks: `ROUTE · EQ · FADER`, with the key of the rack `on` lit.
@@ -219,7 +224,7 @@ export const consoleViews = (on: ConsoleView) => ([
  * Why: the FADER ROUTE and CONSOLE equaliser racks use the same click handler.
  */
 export function channelsClick(clickEvent: Event, from: string): boolean {
-  if (bankClick(clickEvent) || pinClick(clickEvent)) return true;
+  if (bankClick(clickEvent) || pinClick(clickEvent) || sendsClick(clickEvent, from)) return true;
   const bankAttribute = (clickEvent.target as HTMLElement).closest<HTMLElement>('.mf-banks')?.dataset.mfBank;
   return bankAttribute !== undefined && viewKeyClick(clickEvent, from, +bankAttribute);
 }
@@ -240,10 +245,20 @@ export function viewKeyClick(clickEvent: Event, from: string, bank: number): boo
 }
 
 /**
- * Banks the console: each rack that shows FADER ROUTE or FADERS turns to bank `b`.
+ * Handles a click on the SENDS key of a CHANNELS module: it sends `xtm-auxiliary-sends` with the view of the rack and the
+ * module's bank. Gives true when the click was on that key.
  *
- * Why: the bank keys of the module and of the footer bar use it. The switcher gets 'xtm-console-bank'.
+ * Why: the switcher picks the bucket that turns to the auxiliary sends (src/app/switcher/auxiliary-sends.ts). The key is not a
+ * `data-rack-to` key: a paired FADERS rack swallows those (XTM (Ward-Beck XTM console) #431).
  */
+export function sendsClick(clickEvent: Event, from: string): boolean {
+  const key = (clickEvent.target as HTMLElement).closest<HTMLElement>('.mf-banks [data-auxiliary-sends]');
+  if (!key) return false;
+  clickEvent.stopPropagation();
+  window.dispatchEvent(new CustomEvent('xtm-auxiliary-sends', { detail: { from, bank: +(key.closest<HTMLElement>('.mf-banks')!.dataset.mfBank ?? 0) } }));
+  return true;
+}
+
 /**
  * Handles a click on the PIN key of a CHANNELS module: it sends `xtm-pin-menu` with the key, the module's first bank and
  * the banks it shows. Gives true when the click was on that key.
@@ -260,6 +275,11 @@ export function pinClick(clickEvent: Event): boolean {
   return true;
 }
 
+/**
+ * Banks the console: each rack that shows FADER ROUTE or FADERS turns to bank `b`.
+ *
+ * Why: the bank keys of the module and of the footer bar use it. The switcher gets 'xtm-console-bank'.
+ */
 export function bankTo(bank: number): void {
   window.dispatchEvent(new CustomEvent('xtm-console-bank', { detail: { bank: Math.max(0, Math.min(BANKS - 1, bank)) } }));
 }

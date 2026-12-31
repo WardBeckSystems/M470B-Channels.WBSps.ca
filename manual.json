@@ -40,6 +40,13 @@
           "match": [
             "[data-pin-menu]"
           ]
+        },
+        {
+          "name": "SENDS",
+          "does": "Opens the AUX SENDS bucket: the sends to one auxiliary bus on faders. With two buckets, FADERS stays and the other bucket turns. On the AUX SENDS bucket the key is lit, and a push gives the bucket back.",
+          "match": [
+            "[data-auxiliary-sends]"
+          ]
         }
       ],
       "tasks": [
