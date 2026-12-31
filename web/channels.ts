@@ -113,12 +113,12 @@ export function channelsHtml(bank: number, views: { label: string; title: string
   return module({
     model: 'M470B',
     does: 'CHANNELS',
-    cls: 'mf-banks',
-    attrs: { 'data-mf-bank': bank, ...(per > 1 ? { 'data-mf-per': per } : {}), 'aria-label': `CHANNELS: ${banksLabel(bank, per)}` },
+    className: 'mf-banks',
+    attributes: { 'data-mf-bank': bank, ...(per > 1 ? { 'data-mf-per': per } : {}), 'aria-label': `CHANNELS: ${banksLabel(bank, per)}` },
     body: bankDots(bank, per),
     groups: [...(views.length ? [{
-      cols: 1,
-      keys: views.map((view) => ({ label: view.label, title: view.title, on: view.on, attrs: { 'data-rack-to': view.to } })),
+      columns: 1,
+      keys: views.map((view) => ({ label: view.label, title: view.title, on: view.on, attributes: { 'data-rack-to': view.to } })),
     }] : [])],
   });
 }
