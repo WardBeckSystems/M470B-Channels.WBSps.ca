@@ -40,6 +40,8 @@ A group of eight channels is a bank. One push moves the routing, the equalizers 
 | 2 | **ROUTE** | Turns this bucket to the routing face of the same bank. |
 | 3 | **EQ** | Turns this bucket to the equalizers of the same bank. |
 | 4 | **FADER** | Turns this bucket to the faders of the same bank. The key of the view that you see is lit. |
+| 5 | **PIN** | Opens a list of the pinned strips and of the channels of this bank. A touch pins a channel or lets it go. It is lit while a strip is pinned. With four pinned, the other lines read FULL. |
+| 6 | **SENDS** | Opens the AUX SENDS bucket: the sends to one auxiliary bus on faders. With two buckets, FADERS stays and the other bucket turns. On the AUX SENDS bucket the key is lit, and a push gives the bucket back. |
 
 #### How to go to channels 9 to 16
 
@@ -75,6 +77,7 @@ A group of eight channels is a bank. One push moves the routing, the equalizers 
 #### Good to know
 
 - A key that shows AVAILABLE is a bank that no show uses and that has no source.
+- The pinned strips stand in the PINS bucket at the right end of the console bucket, and stay while the banks change.
 <!-- /made:manual -->
 
 ## Front
